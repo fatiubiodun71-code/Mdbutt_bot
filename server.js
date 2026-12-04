@@ -16,9 +16,22 @@ bot.onText(/\/start/, (msg) => {
   bot.sendMessage(msg.chat.id, 'Bot online. Send your pairing code with /pair <code>');
 });
 
-bot.onText(/\/pair (.+)/, (msg, match) => {
-  bot.sendMessage(msg.chat.id, 'Pair request received: ' + match[1]);
-});
+bot.onText(/\/pair (.+)/, async (msg, match) => {
+  const number = match[1].replace(/[^0-9]/g, "");
+  bot.sendMessage(msg.chat.id, 'Generating code for ' + number + '... please wait 10 seconds');
+  try {
+    const port = process.env.PORT || 3000;
+    const res = await fetch(`http://localhost:${port}/pair?number=${number}`);
+    const data = await res.json();
+    if (data.code) {
+      bot.sendMessage(msg.chat.id, 'Your WhatsApp code is: ' + data.code + '\n\nGo to WhatsApp > Linked Devices > Link a Device > Link with phone number > enter this code');
+    } else {
+      bot.sendMessage(msg.chat.id, 'Error: ' + (data.message || data.error || 'Try again'));
+    }
+  } catch (e) {
+    bot.sendMessage(msg.chat.id, 'Failed to get code. Try again in 30 seconds.');
+  }
+})
 
 async function handleCommands(sock, m) {
   try {
