@@ -1,3 +1,4 @@
+const TelegramBot = require('node-telegram-bot-api');
 const express = require('express');
 const cors = require('cors');
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require("@whiskeysockets/baileys");
@@ -8,6 +9,16 @@ app.use(cors());
 app.use(express.json());
 
 const sessions = {};
+
+const bot = new TelegramBot(process.env.BOT_TOKEN, { polling: true });
+
+bot.onText(/\/start/, (msg) => {
+  bot.sendMessage(msg.chat.id, 'Bot online. Send your pairing code with /pair <code>');
+});
+
+bot.onText(/\/pair (.+)/, (msg, match) => {
+  bot.sendMessage(msg.chat.id, 'Pair request received: ' + match[1]);
+});
 
 async function handleCommands(sock, m) {
   try {
