@@ -13,3 +13,5 @@
     "pino": "^8.17.2"
   }
 }
+"pino": "^8.17.2",
+"node-telegram-bot-api": "^0.64.0"
