@@ -1,0 +1,15 @@
+{
+  "name": "mdbutt-bot",
+  "version": "1.0.0",
+  "description": "Mdbutt Bot WhatsApp Pairing Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "pino": "^8.17.2"
+  }
+}
